@@ -43,18 +43,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.mwk.nl/nieuws/</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.mwk.nl/nieuws/onderhoudscontracten-nieuwe-vve.html</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.mwk.nl/over-ons.html</loc>
     <lastmod>2026-10-30</lastmod>
     <changefreq>yearly</changefreq>

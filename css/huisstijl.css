@@ -676,8 +676,11 @@ a.contact__detail:hover .contact__detail-icon { background: var(--clr-accent); }
 /* =========================================
    OVERIG
    ========================================= */
-.scroll-top { background: var(--clr-primary); }
-.scroll-top:hover { background: var(--clr-cta); color: var(--clr-white); }
+/* Alleen desktop: op mobiel houdt de knop zijn matglas-stijl uit style.css */
+@media (min-width: 769px) {
+  .scroll-top { background: var(--clr-primary); }
+  .scroll-top:hover { background: var(--clr-cta); color: var(--clr-white); }
+}
 
 /* Kennis & nieuws: koppen in de huisstijl, lopende tekst blijft Open Sans */
 .k-card__title,
