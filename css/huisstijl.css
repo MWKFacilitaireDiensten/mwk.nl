@@ -1,0 +1,758 @@
+/* =========================================
+   MWK – Huisstijl (afgeleid van de waardebon-flyer, kleuren uit het logo)
+   Laag bovenop style.css / kennis.css en de pagina-eigen <style>-blokken.
+   Wordt als láátste stylesheet in de <head> geladen.
+
+   Bouwstenen:
+   - Montserrat SemiBold voor koppen, Open Sans voor lopende tekst
+   - Navy verloop met golvende onderrand en een turquoise golfstreep
+   - Confetti (turquoise, groen, wit) als licht feestelijk accent
+   - Lichtturquoise marker voor één sleutelwoord (.hl)
+   - Ruim gespatieerde eyebrow-labels in turquoise
+   - Witte kaarten met lichte lavendelrand
+   - Genummerde stappen met stippellijn, laatste stap groen
+   - Offertekaart (.cta-card) als call-to-action
+   - Kleuren: navy + turquoise uit het logo, groen spaarzaam als accent
+   ========================================= */
+
+/* --- Montserrat (lokaal gehost, variabel 100–900) --- */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/montserrat-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/montserrat-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- Tokens --- */
+:root {
+  --clr-cta:     #007f94;   /* diep turquoise uit het logo, iets donkerder voor leesbare witte knoptekst */
+  --clr-cta-h:   #0099b1;
+  --clr-hl:      #c9eef2;   /* markering achter sleutelwoord */
+  --clr-green:   #8cc63f;   /* spaarzaam groen accent */
+  --clr-green-d: #5f9a22;
+  --clr-green-l: #eef7e1;
+  --clr-line:    #dde0f0;
+  --clr-navy-2:  #24508f;
+
+  --font-display: 'Montserrat', 'Open Sans', system-ui, sans-serif;
+
+  --grad-navy: linear-gradient(168deg, #252a74 0%, #2b3181 48%, var(--clr-navy-2) 100%);
+  --grad-teal: linear-gradient(180deg, #22b3c5 0%, #12849b 100%);
+
+  --wave-h: clamp(44px, 6.5vw, 104px);
+
+  --radius-md: 16px;
+  --radius-lg: 22px;
+
+  --shadow-card: 0 2px 4px rgba(43,49,129,.04), 0 12px 32px -12px rgba(43,49,129,.16);
+  --shadow-lg:   0 4px 8px rgba(43,49,129,.05), 0 28px 60px -18px rgba(43,49,129,.30);
+}
+
+/* =========================================
+   TYPOGRAFIE
+   ========================================= */
+h1, h2, h3, h4,
+.section-title,
+.hero__title {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.section-label,
+.hero__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--clr-accent-d);
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  color: var(--clr-primary);
+  margin-bottom: 1.1rem;
+}
+.section-title strong { font-weight: 600; }
+
+.section-sub { font-size: 1.08rem; }
+
+/* Lichtturquoise marker voor één sleutelwoord */
+.hl {
+  display: inline-block;
+  padding: .02em .32em .08em;
+  margin: .04em 0;
+  border-radius: .22em;
+  background: var(--clr-hl);
+  color: var(--clr-primary);
+  line-height: 1.05;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Tekstaccenten: turquoise op licht, lichtturquoise in hero-titels */
+.accent      { color: var(--clr-accent-d); }
+.hero__accent { color: var(--clr-accent); }
+
+/* =========================================
+   KNOPPEN
+   ========================================= */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .93rem;
+  letter-spacing: 0;
+  padding: .95rem 1.9rem;
+}
+
+/* Belangrijkste actie: diep turquoise uit het logo, witte tekst */
+.btn--accent {
+  background: var(--clr-cta);
+  color: var(--clr-white);
+  box-shadow: 0 6px 18px -4px rgba(0,127,148,.5);
+}
+.btn--accent:hover {
+  background: var(--clr-cta-h);
+  color: var(--clr-white);
+  box-shadow: 0 12px 26px -6px rgba(0,127,148,.55);
+}
+
+.btn--primary { box-shadow: 0 6px 18px -6px rgba(43,49,129,.55); }
+
+.btn--ghost { border-width: 2px; border-color: rgba(255,255,255,.4); }
+
+.btn--outline-dark { border-color: var(--clr-line); }
+.btn--outline-dark:hover { border-color: var(--clr-primary); }
+
+/* =========================================
+   HEADER
+   ========================================= */
+.nav__link {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .88rem;
+}
+.nav__link--cta { font-weight: 700; }
+.mega-menu__title { font-family: var(--font-display); font-weight: 700; }
+.mega-menu__item { border: 1px solid var(--clr-line); box-shadow: none; background: var(--clr-white); }
+.mega-menu__item:hover { box-shadow: var(--shadow-card); }
+
+/* =========================================
+   HERO – navy verloop, confetti en golfrand
+   ========================================= */
+.hero {
+  --wave-next: var(--clr-white);
+  background: var(--grad-navy);
+  padding-bottom: calc(4rem + var(--wave-h));
+}
+
+/* Golfrand: turquoise streep (::before) + vlak in de kleur van de volgende sectie (::after) */
+.hero::before,
+.hero::after,
+.hero--photo::before,
+.hero--photo::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: auto;
+  height: var(--wave-h);
+  border-radius: 0;
+  opacity: 1;
+  animation: none;
+  pointer-events: none;
+  z-index: 4;
+}
+.hero::before {
+  background: url('../images/decor/wave-accent.svg') center bottom / 100% 100% no-repeat;
+}
+.hero::after {
+  background: var(--wave-next);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 64C220 18 420 6 720 40s560 62 720 10V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 64C220 18 420 6 720 40s560 62 720 10V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+.hero:has(+ .k-overview) { --wave-next: var(--clr-gray-lt); }
+
+/* Het merkelement maakt plaats voor confetti */
+.hero__micel { display: none; }
+
+.hero__label {
+  color: var(--clr-accent);
+  margin-bottom: 1.25rem;
+}
+
+.hero__title {
+  font-size: clamp(1.9rem, 3.9vw, 3.05rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -.025em;
+  margin-bottom: 1.5rem;
+}
+.hero__title .hero__accent .hero__char { color: var(--clr-accent); }
+.hero__char-wrap { line-height: 1.1; }
+
+.hero__sub {
+  color: rgba(255,255,255,.82);
+  font-size: 1.12rem;
+}
+
+.hero__back { font-family: var(--font-display); font-weight: 600; }
+
+/* Effen hero's (over ons, nieuws, privacy): gecentreerd zoals op de bon */
+.hero:not(.hero--photo) {
+  min-height: 0;
+  text-align: center;
+}
+.hero:not(.hero--photo) .hero__text {
+  max-width: 720px;
+  margin-inline: auto;
+}
+.hero:not(.hero--photo) .hero__sub { margin-inline: auto; }
+.hero:not(.hero--photo) .hero__actions { justify-content: center; }
+
+.hero:not(.hero--photo) .hero__content::before,
+.hero:not(.hero--photo) .hero__content::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: clamp(150px, 19vw, 240px);
+  aspect-ratio: 260 / 300;
+  transform: translateY(-50%);
+  background: center / contain no-repeat;
+  pointer-events: none;
+}
+.hero:not(.hero--photo) .hero__content::before {
+  left: 0;
+  background-image: url('../images/decor/confetti-left.svg');
+}
+.hero:not(.hero--photo) .hero__content::after {
+  right: 0;
+  background-image: url('../images/decor/confetti-right.svg');
+}
+
+/* Foto-hero's: overlay in de navy tinten van de bon */
+.hero__photo::after {
+  background: linear-gradient(100deg, rgba(37,42,116,.96) 0%, rgba(43,49,129,.88) 34%, rgba(43,49,129,.5) 60%, rgba(36,80,143,.15) 88%);
+}
+
+/* =========================================
+   USP-STRIP – wit, direct onder de golf
+   ========================================= */
+.usp-strip {
+  background: var(--clr-white);
+  padding: 1.25rem 0 2.25rem;
+}
+.usp-strip__inner { gap: 1rem 2.75rem; }
+.usp-strip__item {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--clr-primary);
+}
+.usp-strip__icon {
+  width: 34px; height: 34px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--clr-accent-l);
+  color: var(--clr-accent-d);
+}
+.usp-strip__item:nth-child(2) .usp-strip__icon { background: var(--clr-green-l); color: var(--clr-green-d); }
+.usp-strip__item:nth-child(3) .usp-strip__icon { background: rgba(43,49,129,.08); color: var(--clr-primary); }
+
+/* =========================================
+   DIENSTENKAARTEN
+   ========================================= */
+.service-card {
+  border: 1px solid var(--clr-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.service-card__title { font-weight: 600; letter-spacing: -.015em; font-size: clamp(1.45rem, 2.05vw, 2rem); overflow-wrap: anywhere; }
+.service-card__title::before { background: var(--clr-accent); }
+.service-card__badge { font-family: var(--font-display); font-weight: 700; }
+.service-card__cta { font-family: var(--font-display); }
+
+/* =========================================
+   OVER-ONS / CONTENT-BLOKKEN
+   ========================================= */
+.over-ons__img-wrap { isolation: isolate; }
+.over-ons__img-wrap::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -18px;
+  bottom: -18px;
+  width: 62%;
+  height: 62%;
+  border-radius: var(--radius-lg);
+  background: var(--clr-accent);
+}
+.over-ons__img-wrap::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -22px;
+  top: -22px;
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(var(--clr-green) 2.5px, transparent 3px) 0 0 / 18px 18px;
+  opacity: .8;
+}
+.over-ons__img-bg { border-radius: var(--radius-lg); }
+
+.over-ons__feat {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--clr-primary);
+}
+.over-ons__feat svg {
+  width: 26px; height: 26px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--clr-accent-l);
+}
+
+/* =========================================
+   KAARTEN – één familie: wit, lavendelrand, zachte schaduw
+   ========================================= */
+.waarde-card,
+.reden-card,
+.job-card,
+.vacatures-empty,
+.team__profile-card,
+.specialisme__pillar,
+.contact__form-wrap {
+  border: 1px solid var(--clr-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.waarde-card,
+.reden-card { transition: transform var(--transition), box-shadow var(--transition); }
+.waarde-card:hover,
+.reden-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.waarde-card__title,
+.reden-card__title,
+.job-card__title,
+.vacature-card__title,
+.specialisme__pillar-title,
+.step-card__title,
+.team__profile-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+/* Iconen in de confettikleuren */
+.waarde-card__icon,
+.reden-card__icon { background: var(--clr-accent-l); color: var(--clr-accent-d); }
+.waarde-card:nth-child(3n+2) .waarde-card__icon,
+.reden-card:nth-child(4n+2) .reden-card__icon { background: var(--clr-green-l); color: var(--clr-green-d); }
+.waarde-card:nth-child(3n+3) .waarde-card__icon,
+.reden-card:nth-child(4n+3) .reden-card__icon { background: rgba(43,49,129,.08); color: var(--clr-primary); }
+.reden-card:nth-child(4n+4) .reden-card__icon { background: rgba(43,49,129,.08); color: var(--clr-primary); }
+
+.specialisme__pillar-icon { background: var(--grad-teal); }
+.specialisme__pillar:nth-child(2) .specialisme__pillar-icon { background: linear-gradient(135deg, #a6d86a, var(--clr-green-d)); box-shadow: 0 10px 24px rgba(95,154,34,.3); }
+.specialisme__pillar:nth-child(3) .specialisme__pillar-icon { background: linear-gradient(135deg, var(--clr-accent), var(--clr-cta)); box-shadow: 0 10px 24px rgba(0,127,148,.3); }
+.specialisme__pillar:nth-child(4) .specialisme__pillar-icon { background: var(--grad-navy); box-shadow: 0 10px 24px rgba(43,49,129,.3); }
+.specialisme__pillar-num { font-family: var(--font-display); }
+.specialisme__label { font-family: var(--font-display); letter-spacing: .24em; }
+
+.team__profile-name { color: var(--clr-primary); }
+
+/* =========================================
+   STAPPEN – "Zo verzilvert u de bon"
+   ========================================= */
+.steps-section {
+  padding: 6rem 0;
+  background: var(--clr-gray-lt);
+}
+.steps__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+  counter-reset: stap;
+}
+.step-card {
+  position: relative;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0 .75rem;
+  text-align: center;
+}
+.step-card__number {
+  width: 60px; height: 60px;
+  margin: 0 auto 1.4rem;
+  border-radius: 50%;
+  background: var(--clr-primary);
+  color: var(--clr-white);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 8px rgba(43,49,129,.08);
+}
+.step-card:last-child .step-card__number {
+  background: var(--clr-green);
+  color: var(--clr-primary);
+  box-shadow: 0 0 0 8px rgba(140,198,63,.22);
+}
+/* Stippellijn naar de volgende stap */
+.step-card:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 29px;
+  left: calc(50% + 52px);
+  width: calc(100% - 104px + 2rem);
+  height: 3px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--clr-accent) 0 10px, transparent 10px 18px);
+}
+.step-card__title {
+  font-size: 1.1rem;
+  color: var(--clr-primary);
+  margin-bottom: .55rem;
+}
+.step-card__desc {
+  color: var(--clr-text-lt);
+  line-height: 1.7;
+  font-size: .95rem;
+  max-width: 32ch;
+  margin-inline: auto;
+}
+.step-card__desc a { color: var(--clr-accent-d); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .steps-section { padding: 4.5rem 0; }
+  .steps__grid { grid-template-columns: 1fr; gap: 3rem; max-width: 420px; margin: 2.5rem auto 0; }
+  .step-card:not(:last-child)::after {
+    top: auto;
+    bottom: -2.4rem;
+    left: calc(50% - 1.5px);
+    width: 3px;
+    height: 1.8rem;
+    background: repeating-linear-gradient(180deg, var(--clr-accent) 0 7px, transparent 7px 13px);
+  }
+}
+
+/* =========================================
+   OFFERTEKAART (call-to-action)
+   ========================================= */
+.cta-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 4rem;
+  padding: 2.5rem 3rem 2.5rem 3.25rem;
+  background: var(--clr-white);
+  border: 1px solid var(--clr-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+/* Turquoise accentrand links */
+.cta-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--grad-teal);
+}
+/* Zachte cirkel rechtsboven */
+.cta-card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -90px;
+  top: -120px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--clr-accent-l) 0%, rgba(224,246,249,0) 70%);
+}
+.cta-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: var(--clr-accent-l);
+  color: var(--clr-cta);
+  box-shadow: 0 0 0 8px rgba(106,196,207,.12);
+}
+.cta-card__icon svg { width: 30px; height: 30px; }
+.cta-card__eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--clr-accent-d);
+  margin-bottom: .5rem;
+}
+.cta-card__title {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--clr-primary);
+  margin-bottom: .5rem;
+}
+.cta-card__sub {
+  color: var(--clr-text-lt);
+  line-height: 1.7;
+  max-width: 56ch;
+}
+.cta-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.cta-card__actions .btn { justify-content: center; }
+
+@media (max-width: 900px) {
+  .cta-card {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 2rem 1.5rem 2rem 1.75rem;
+  }
+  .cta-card__icon { width: 56px; height: 56px; }
+  .cta-card__icon svg { width: 26px; height: 26px; }
+  .cta-card__actions { align-items: flex-start; }
+}
+
+/* =========================================
+   SPECIALISME
+   ========================================= */
+.specialisme .section-title strong { color: var(--clr-accent-d); }
+.specialisme__badge { background: var(--grad-navy); }
+.specialisme__badge small { color: var(--clr-accent); }
+
+/* =========================================
+   FAQ
+   ========================================= */
+.faq__item {
+  background: var(--clr-white);
+  border: 1px solid var(--clr-line);
+  border-radius: var(--radius-md);
+}
+.faq__item[open] {
+  border-color: var(--clr-accent);
+  box-shadow: var(--shadow-card);
+}
+.faq__question {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--clr-primary);
+}
+.faq__question::after {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background-color: var(--clr-accent-l);
+  background-size: 16px;
+}
+.faq__item[open] > .faq__question::after { background-color: var(--clr-accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b3181' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); }
+.faq__answer { border-top: 1px dashed var(--clr-line); }
+
+/* =========================================
+   CONTACT
+   ========================================= */
+.contact { background: var(--grad-navy); }
+@media (min-width: 901px) {
+  .contact { background: var(--clr-gray-lt); }
+  .contact::before { background: var(--grad-navy); }
+}
+.contact .section-label { color: var(--clr-accent); }
+.contact__detail-icon { color: var(--clr-primary); }
+a.contact__detail:hover .contact__detail-icon { background: var(--clr-accent); }
+.contact__detail strong { font-family: var(--font-display); letter-spacing: .18em; color: var(--clr-accent); }
+.contact-form__label { font-family: var(--font-display); font-weight: 700; color: var(--clr-primary); }
+.contact-form__input { border-color: var(--clr-line); border-radius: 10px; background: #fbfcfe; }
+.contact-form__input:focus { background: var(--clr-white); }
+
+/* =========================================
+   DONKERE BANDEN (vacatures)
+   ========================================= */
+.vacatures-hero,
+.vacature-section,
+.open-sollicitatie {
+  position: relative;
+  background: var(--grad-navy);
+  overflow: hidden;
+}
+.vacatures-hero > .container,
+.vacature-section > .container,
+.open-sollicitatie > .container { position: relative; z-index: 1; }
+.vacatures-hero::before,
+.vacatures-hero::after,
+.open-sollicitatie::before,
+.open-sollicitatie::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 20px);
+  width: clamp(130px, 17vw, 220px);
+  aspect-ratio: 260 / 300;
+  transform: translateY(-50%);
+  background: center / contain no-repeat;
+  pointer-events: none;
+}
+.vacatures-hero::before,
+.open-sollicitatie::before { left: max(1rem, calc(50% - 640px)); background-image: url('../images/decor/confetti-left.svg'); }
+.vacatures-hero::after,
+.open-sollicitatie::after { right: max(1rem, calc(50% - 640px)); background-image: url('../images/decor/confetti-right.svg'); }
+
+.vacatures-hero .section-label,
+.vacature-section .section-label,
+.open-sollicitatie .section-label { color: var(--clr-accent); }
+.vacatures-hero .section-title,
+.vacature-section .section-title,
+.open-sollicitatie .section-title { color: var(--clr-white); }
+
+.job-card { border-width: 2px; }
+.job-card:hover,
+.job-card:focus-visible { border-color: var(--clr-accent); }
+.job-card__cta { font-family: var(--font-display); }
+.job-card:hover .job-card__cta { background: var(--clr-cta); color: var(--clr-white); }
+.job-card__badge,
+.vacature-card__badge { font-family: var(--font-display); letter-spacing: .16em; }
+
+/* =========================================
+   FOOTER – navy afsluitbalk zoals op de bon
+   ========================================= */
+.footer__nav-title {
+  font-family: var(--font-display);
+  letter-spacing: .24em;
+  color: var(--clr-accent-d);
+}
+.footer__nav-list a,
+.footer__address a,
+.footer__address span { color: var(--clr-text-lt); }
+.footer__nav-list a:hover,
+.footer__address a:hover { color: var(--clr-primary); }
+
+.footer__bottom {
+  background: var(--grad-navy);
+  border-top: 0;
+  padding: 1.4rem 0;
+}
+.footer__bottom p,
+.footer__bottom p a,
+.footer__legal a,
+.footer__legal span { color: rgba(255,255,255,.75); }
+.footer__bottom p a:hover,
+.footer__legal a:hover { color: var(--clr-white); }
+.footer__social-link {
+  background: rgba(255,255,255,.12);
+  color: var(--clr-white);
+}
+.footer__social-link:hover { background: var(--clr-cta); color: var(--clr-white); }
+
+/* =========================================
+   OVERIG
+   ========================================= */
+.scroll-top { background: var(--clr-primary); }
+.scroll-top:hover { background: var(--clr-cta); color: var(--clr-white); }
+
+/* Kennis & nieuws: koppen in de huisstijl, lopende tekst blijft Open Sans */
+.k-card__title,
+.article-hero__title,
+.article h2,
+.article h3 { font-family: var(--font-display); }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+  .hero:not(.hero--photo) .hero__content::before,
+  .hero:not(.hero--photo) .hero__content::after,
+  .vacatures-hero::before,
+  .vacatures-hero::after,
+  .open-sollicitatie::before,
+  .open-sollicitatie::after {
+    top: 0;
+    transform: none;
+    width: 92px;
+    opacity: .55;
+  }
+  .hero:not(.hero--photo) .hero__content::before { top: -2.25rem; left: -.75rem; }
+  .hero:not(.hero--photo) .hero__content::after  { top: -2.25rem; right: -.75rem; }
+  .vacatures-hero::before,
+  .vacatures-hero::after { top: calc(var(--header-h) - .5rem); }
+  .vacatures-hero::before { left: 0; }
+  .vacatures-hero::after  { right: 0; }
+  .open-sollicitatie::before { left: 0; top: 1rem; }
+  .open-sollicitatie::after  { right: 0; top: 1rem; }
+  .over-ons__img-wrap::before { right: -12px; bottom: -12px; }
+  .over-ons__img-wrap::after { left: -12px; top: -12px; width: 80px; height: 80px; }
+}
+
+@media (max-width: 768px) {
+  .hero { padding-bottom: calc(2.5rem + var(--wave-h)); }
+  .usp-strip { padding: .5rem 0 1.75rem; }
+  .usp-strip__inner { align-items: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .hero__title { font-size: clamp(1.55rem, 7vw, 2.05rem); }
+  .usp-strip__inner { align-items: flex-start; width: fit-content; }
+  .section-label,
+  .hero__label { letter-spacing: .24em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waarde-card:hover,
+  .reden-card:hover { transform: none; }
+}
+
+/* Foto-hero: brede titelregel ("Glas- en gevelreiniging") op één regel */
+.hero--photo .hero__text { max-width: 780px; }
+
+/* Privacyverklaring: zakelijke pagina, geen confetti */
+.hero:has(+ .legal) .hero__content::before,
+.hero:has(+ .legal) .hero__content::after { content: none; }
+
+/* =========================================
+   MEGAMENU – makkelijk aanklikbaar met de muis
+   ========================================= */
+@media (min-width: 901px) {
+  /* overflow: hidden knipte de onzichtbare brug weg tussen zwevende header en menu */
+  .header.scrolled .mega-menu { overflow: visible; }
+  .header.scrolled .mega-menu::before { top: -18px; height: 18px; }
+
+  /* Kleine sluitvertraging: even buiten het menu komen klapt het niet direct dicht */
+  .mega-menu {
+    transition: opacity .2s ease .15s, transform .2s ease .15s,
+                visibility 0s linear .4s, pointer-events 0s linear .4s;
+  }
+}
+
+/* Footer-logo groter */
+.footer__logo-svg { height: 125px; }
+@media (max-width: 768px) { .footer__logo-svg { height: 112px; } }
+@media (max-width: 560px) { .footer__logo-svg { height: 96px; } }

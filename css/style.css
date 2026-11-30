@@ -1592,6 +1592,19 @@ a.contact__detail:hover {
 /* =========================================
    RESPONSIVE
    ========================================= */
+/* Smalle desktop/tablet-liggend: menu compacter zodat alle items passen */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .header__inner { gap: 1rem; }
+  .nav__list { gap: .1rem; }
+  .nav__link { padding: .5rem .7rem; font-size: .86rem; }
+  .nav__link--cta { padding: .5rem 1rem; }
+}
+@media (min-width: 769px) and (max-width: 940px) {
+  .logo-svg { height: 64px; }
+  .nav__link { padding: .45rem .5rem; font-size: .82rem; }
+  .nav__link--cta { padding: .45rem .85rem; }
+}
+
 @media (max-width: 1100px) {
   .diensten__grid,
   .testimonials__grid { grid-template-columns: repeat(2, 1fr); }

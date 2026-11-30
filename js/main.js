@@ -8,37 +8,43 @@
     var title = document.querySelector('.hero__title');
     if (!title) return;
 
-    var nodes = Array.from(title.childNodes);
-    title.innerHTML = '';
     var charIndex = 0;
 
-    nodes.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        var words = node.textContent.split(' ');
-        words.forEach(function (word, wi) {
-          if (wi > 0) {
-            title.appendChild(document.createTextNode(' '));
-          }
-          if (!word) return;
-          var wordSpan = document.createElement('span');
-          wordSpan.className = 'hero__word';
-          word.split('').forEach(function (char) {
-            var wrap = document.createElement('span');
-            wrap.className = 'hero__char-wrap';
-            var inner = document.createElement('span');
-            inner.className = 'hero__char';
-            inner.style.setProperty('--i', charIndex);
-            inner.textContent = char;
-            wrap.appendChild(inner);
-            wordSpan.appendChild(wrap);
-            charIndex++;
+    // Splitst tekst in letters; elementen (bijv. <span class="hero__accent">) blijven behouden
+    function splitInto(target, nodes) {
+      nodes.forEach(function (node) {
+        if (node.nodeName === 'BR') {
+          target.appendChild(document.createElement('br'));
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          var clone = node.cloneNode(false);
+          target.appendChild(clone);
+          splitInto(clone, Array.from(node.childNodes));
+        } else if (node.nodeType === Node.TEXT_NODE) {
+          node.textContent.split(' ').forEach(function (word, wi) {
+            if (wi > 0) target.appendChild(document.createTextNode(' '));
+            if (!word) return;
+            var wordSpan = document.createElement('span');
+            wordSpan.className = 'hero__word';
+            word.split('').forEach(function (char) {
+              var wrap = document.createElement('span');
+              wrap.className = 'hero__char-wrap';
+              var inner = document.createElement('span');
+              inner.className = 'hero__char';
+              inner.style.setProperty('--i', charIndex);
+              inner.textContent = char;
+              wrap.appendChild(inner);
+              wordSpan.appendChild(wrap);
+              charIndex++;
+            });
+            target.appendChild(wordSpan);
           });
-          title.appendChild(wordSpan);
-        });
-      } else if (node.nodeName === 'BR') {
-        title.appendChild(document.createElement('br'));
-      }
-    });
+        }
+      });
+    }
+
+    var nodes = Array.from(title.childNodes);
+    title.innerHTML = '';
+    splitInto(title, nodes);
   }
 
   splitHeroTitle();
