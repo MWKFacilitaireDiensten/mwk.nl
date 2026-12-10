@@ -71,7 +71,7 @@
     /* Waarden grid */
     .waarden-section {
       padding: 5rem 0;
-      background: var(--clr-white);
+      background: var(--clr-gray-lt);
     }
     .waarden__grid {
       display: grid;
@@ -119,8 +119,8 @@
     }
     .team__inner {
       display: grid;
-      grid-template-columns: 460px 1fr;
-      gap: 4rem;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
       align-items: center;
     }
     @media (max-width: 900px) {
@@ -364,7 +364,7 @@
           <p class="hero__sub">MWK Facilitaire Diensten staat voor kwaliteit, betrouwbaarheid en eerlijk werk. Ontdek wie wij zijn en wat ons drijft.</p>
           <div class="hero__actions">
             <a href="#contact" class="btn btn--accent">Neem contact op</a>
-            <a href="#ons-verhaal" class="btn btn--ghost">Ons verhaal</a>
+            <a href="#team" class="btn btn--ghost">Ons verhaal</a>
           </div>
         </div>
       </div>
@@ -373,23 +373,15 @@
     <!-- ===== ONS TEAM ===== -->
     <section class="team-section" id="team" aria-labelledby="team-titel">
       <div class="container">
-        <header class="section-header" style="margin-bottom: 3rem;">
-          <p class="section-label">Wie wij zijn</p>
-          <h2 class="section-title" id="team-titel">Maak kennis met MWK</h2>
-        </header>
         <div class="team__inner">
-          <div class="team__profile-card">
-            <div class="team__profile-img-wrap">
-              <img src="images/karsten-meerwijk.jpg" alt="Karsten Meerwijk, eigenaar en directeur van MWK Facilitaire Diensten" loading="lazy" />
-            </div>
-            <div class="team__profile-info">
-              <p class="team__profile-name">Karsten Meerwijk</p>
-              <p class="team__profile-role">Oprichter MWK Facilitaire Diensten</p>
+          <div class="over-ons__visual">
+            <div class="over-ons__img-wrap">
+              <img class="over-ons__img-bg" src="images/optimized/team-mwk-bus.jpg" alt="Het team van MWK Facilitaire Diensten bij de bedrijfsbus" width="1000" height="1250" loading="lazy" />
             </div>
           </div>
           <div class="team__content">
-            <p class="section-label">Oprichter</p>
-            <h2 class="section-title">Karsten Meerwijk</h2>
+            <p class="section-label">Ons verhaal</p>
+            <h2 class="section-title" id="team-titel">Maak kennis met MWK</h2>
             <p class="team__text">MWK Facilitaire Diensten is geworteld in een familietraditie van meer dan vijftig jaar ervaring in de facilitaire dienstverlening. Die kennis over vakmanschap, klantrelaties en oog voor detail is van generatie op generatie doorgegeven en vormt vandaag de dag nog steeds het fundament van ons bedrijf.</p>
             <p class="team__text">Samen met zijn vader Ed Meerwijk richtte Karsten MWK Facilitaire Diensten op, voortbouwend op dat familiefundament. Hij zet zich dagelijks in voor een uitstekende dienstverlening en bewaakt met een hands-on mentaliteit en oog voor detail de kwaliteit van elke opdracht, terwijl hij zorgt voor een soepele samenwerking met opdrachtgevers.</p>
             <p class="team__text">Karsten gelooft in persoonlijk contact als basis voor een goede samenwerking. Transparantie, eerlijkheid en het nakomen van afspraken staan bij hem centraal.</p>
@@ -420,47 +412,12 @@
       </div>
     </section>
 
-    <!-- ===== ONS VERHAAL ===== -->
-    <section class="over-ons" id="ons-verhaal" style="background: var(--clr-gray-lt);" aria-labelledby="verhaal-titel">
-      <div class="container over-ons__inner">
-        <div class="over-ons__visual" aria-hidden="true">
-          <div class="over-ons__img-wrap">
-            <img class="over-ons__img-bg" src="images/auto MWK.jpg" alt="MWK Facilitaire Diensten bedrijfsauto" loading="lazy" />
-          </div>
-        </div>
-        <div class="over-ons__content">
-          <p class="section-label">Ons verhaal</p>
-          <h2 class="section-title" id="verhaal-titel">Betrouwbaar. Vakkundig. Persoonlijk.</h2>
-          <p class="over-ons__text">MWK Facilitaire Diensten is een professioneel facilitair dienstverlener gespecialiseerd in schoonmaak, glas- en gevelreiniging en huismeesterdiensten. Wij werken voor een breed scala aan opdrachtgevers: van vastgoedbeheerders en woningbouwcoöperaties tot scholen, zorginstellingen en VvE's.</p>
-          <p class="over-ons__text">Onze kracht zit in de combinatie van vakkundig personeel, milieuvriendelijke werkwijze en een korte communicatielijn. U weet altijd met wie u te maken heeft en wat u kunt verwachten. Geen verrassingen, geen verborgen kosten. Gewoon eerlijk en transparant werk.</p>
-          <div class="over-ons__feats">
-            <div class="over-ons__feat">
-              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              Efficiënte werkmethoden
-            </div>
-            <div class="over-ons__feat">
-              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              Milieuvriendelijke middelen
-            </div>
-            <div class="over-ons__feat">
-              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              Vaste contactpersoon
-            </div>
-            <div class="over-ons__feat">
-              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              Flexibel en klantgericht
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== ONZE WAARDEN ===== -->
     <section class="waarden-section" id="waarden" aria-labelledby="waarden-titel">
       <div class="container">
         <header class="section-header">
-          <p class="section-label">Waar wij voor staan</p>
-          <h2 class="section-title" id="waarden-titel">Onze kernwaarden</h2>
+          <p class="section-label">Onze kernwaarden</p>
+          <h2 class="section-title" id="waarden-titel">Betrouwbaar. Vakkundig. Persoonlijk.</h2>
           <p class="section-sub">Elke opdracht voeren wij uit met dezelfde toewijding, ongeacht de omvang of het type pand.</p>
         </header>
         <div class="waarden__grid">
@@ -471,7 +428,7 @@
               </svg>
             </div>
             <h3 class="waarde-card__title">Betrouwbaarheid</h3>
-            <p class="waarde-card__desc">Wij doen wat wij beloven. Afspraken worden nagekomen, tijdstippen gerespecteerd en werkzaamheden uitgevoerd zoals overeengekomen, zonder verrassingen.</p>
+            <p class="waarde-card__desc">Wij doen wat wij beloven. Afspraken worden nagekomen, tijdstippen gerespecteerd en werkzaamheden uitgevoerd zoals overeengekomen. Geen verrassingen, geen verborgen kosten.</p>
           </div>
           <div class="waarde-card">
             <div class="waarde-card__icon" aria-hidden="true">
@@ -498,13 +455,13 @@
     </section>
 
     <!-- ===== WERKGEBIED ===== -->
-    <section class="over-ons" id="werkgebied" style="background: var(--clr-gray-lt);" aria-labelledby="werkgebied-titel">
+    <section class="over-ons" id="werkgebied" aria-labelledby="werkgebied-titel">
       <div class="container over-ons__inner" style="grid-template-columns: 1fr; max-width: 760px;">
         <div class="over-ons__content" style="padding: 0;">
           <p class="section-label">Bereik</p>
           <h2 class="section-title" id="werkgebied-titel">Een lokale partij met een landelijk bereik</h2>
-          <p class="over-ons__text">MWK Facilitaire Diensten is gevestigd in Den Haag en actief in heel Nederland. Wij zijn flexibel inzetbaar voor opdrachten van uiteenlopende omvang. Wij hebben onze werkmethoden zo ingericht dat wij zo efficiënt mogelijk werken. Ergonomisch verantwoord voor de medewerkers en goed voor het milieu. Wilt u hierover meer weten? Neem dan gerust contact op.</p>
-          <p class="over-ons__text">Wij werken voor vastgoedbeheerders, woningbouwcoöperaties, scholen, zorginstellingen, winkelcentra en VvE's door heel Nederland. De combinatie van persoonlijke betrokkenheid en professionele uitvoering maakt ons tot een betrouwbare partner voor de lange termijn, landelijk inzetbaar met de korte lijnen van een lokale partij.</p>
+          <p class="over-ons__text">MWK Facilitaire Diensten is gevestigd in Den Haag en verzorgt schoonmaak, glas- en gevelreiniging en huismeesterdiensten in heel Nederland. Wij werken voor vastgoedbeheerders, woningbouwcoöperaties, scholen, zorginstellingen, winkelcentra en VvE's, en zijn flexibel inzetbaar voor opdrachten van uiteenlopende omvang.</p>
+          <p class="over-ons__text">Onze werkmethoden zijn zo ingericht dat wij efficiënt werken: ergonomisch verantwoord voor onze medewerkers en goed voor het milieu. Zo bent u verzekerd van een betrouwbare partner voor de lange termijn, landelijk inzetbaar met de korte lijnen van een lokale partij.</p>
           <a href="#offerte" class="btn btn--primary">Vrijblijvende offerte aanvragen</a>
         </div>
       </div>
