@@ -309,8 +309,8 @@ h1, h2, h3, h4,
   z-index: -1;
   left: -22px;
   top: -22px;
-  width: 110px;
-  height: 110px;
+  width: 108px;
+  height: 108px;
   background: radial-gradient(var(--clr-green) 2.5px, transparent 3px) 0 0 / 18px 18px;
   opacity: .8;
 }
@@ -712,7 +712,7 @@ a.contact__detail:hover .contact__detail-icon { background: var(--clr-accent); }
   .open-sollicitatie::before { left: 0; top: 1rem; }
   .open-sollicitatie::after  { right: 0; top: 1rem; }
   .over-ons__img-wrap::before { right: -12px; bottom: -12px; }
-  .over-ons__img-wrap::after { left: -12px; top: -12px; width: 80px; height: 80px; }
+  .over-ons__img-wrap::after { left: -12px; top: -12px; width: 72px; height: 72px; }
 }
 
 @media (max-width: 768px) {
@@ -738,7 +738,9 @@ a.contact__detail:hover .contact__detail-icon { background: var(--clr-accent); }
 
 /* Privacyverklaring: zakelijke pagina, geen confetti */
 .hero:has(+ .legal) .hero__content::before,
-.hero:has(+ .legal) .hero__content::after { content: none; }
+.hero:has(+ .legal) .hero__content::after,
+.hero--zonder-confetti .hero__content::before,
+.hero--zonder-confetti .hero__content::after { content: none; }
 
 /* =========================================
    MEGAMENU – makkelijk aanklikbaar met de muis
