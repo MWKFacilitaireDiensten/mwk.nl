@@ -54,8 +54,7 @@
     "@type": "ItemList",
     "name": "Openstaande vacatures bij MWK Facilitaire Diensten",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "url": "https://www.mwk.nl/vacature-allround-schoonmaakmedewerker-rotterdam.html" },
-      { "@type": "ListItem", "position": 2, "url": "https://www.mwk.nl/vacature-allround-schoonmaakmedewerker-den-haag.html" }
+      { "@type": "ListItem", "position": 1, "url": "https://www.mwk.nl/vacature-allround-schoonmaakmedewerker-den-haag.html" }
     ]
   }
   </script>
@@ -233,6 +232,10 @@
     @media (max-width: 720px) {
       .job-card { grid-template-columns: 1fr; padding: 1.75rem 1.5rem; }
     }
+    .job-card--ingevuld { opacity: .6; }
+    .job-card--ingevuld:hover,
+    .job-card--ingevuld:focus-visible { opacity: 1; }
+    .job-card__badge--ingevuld { background: var(--clr-gray-md, #e5e7eb); color: var(--clr-text-lt); }
     .job-card__badge {
       display: inline-block;
       background: var(--clr-accent-l);
@@ -488,36 +491,9 @@
     <section class="vacatures-list-section" aria-label="Vacatureoverzicht">
       <div class="container">
         <div class="vacatures-list-wrap">
-          <p class="vacatures-count" id="vacatures-count" aria-live="polite">2 openstaande vacatures</p>
+          <p class="vacatures-count" id="vacatures-count" aria-live="polite">1 openstaande vacature</p>
 
           <ul class="vacatures-list" id="vacatures-list">
-            <li data-regio="rotterdam">
-              <a class="job-card" href="vacature-allround-schoonmaakmedewerker-rotterdam.html">
-                <div>
-                  <span class="job-card__badge">Nieuw</span>
-                  <h2 class="job-card__title">Allround schoonmaakmedewerker</h2>
-                  <div class="job-card__meta">
-                    <span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      Regio Rotterdam
-                    </span>
-                    <span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-                      Circa 10 uur per week
-                    </span>
-                    <span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                      Rijbewijs vereist
-                    </span>
-                  </div>
-                  <p class="job-card__desc">Vind jij het leuk om zelfstandig van complex naar complex te rijden en de schoonmaak te verzorgen? Dan is deze functie wat voor jou!</p>
-                </div>
-                <span class="job-card__cta">
-                  Bekijk vacature
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </span>
-              </a>
-            </li>
             <li data-regio="den-haag">
               <a class="job-card" href="vacature-allround-schoonmaakmedewerker-den-haag.html">
                 <div>
@@ -538,6 +514,33 @@
                     </span>
                   </div>
                   <p class="job-card__desc">Zelfstandig schoonmaken van kantoren, algemene ruimten, trappenhuizen en bedrijfsruimten bij diverse opdrachtgevers in de regio.</p>
+                </div>
+                <span class="job-card__cta">
+                  Bekijk vacature
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </a>
+            </li>
+            <li data-regio="rotterdam" data-ingevuld>
+              <a class="job-card job-card--ingevuld" href="vacature-allround-schoonmaakmedewerker-rotterdam.html">
+                <div>
+                  <span class="job-card__badge job-card__badge--ingevuld">Vacature ingevuld</span>
+                  <h2 class="job-card__title">Allround schoonmaakmedewerker</h2>
+                  <div class="job-card__meta">
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                      Regio Rotterdam
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                      Circa 10 uur per week
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                      Rijbewijs vereist
+                    </span>
+                  </div>
+                  <p class="job-card__desc">Deze vacature is inmiddels ingevuld. Bedankt voor alle reacties!</p>
                 </div>
                 <span class="job-card__cta">
                   Bekijk vacature
@@ -744,16 +747,20 @@
         var terms = normalize(input.value).split(/\s+/).filter(Boolean);
         var r = regio.value;
         var visible = 0;
+        var shown = 0;
         items.forEach(function (li) {
           var text = normalize(li.textContent);
           var matchText = terms.every(function (t) { return text.indexOf(t) !== -1; });
           var matchRegio = !r || li.getAttribute('data-regio') === r;
           var show = matchText && matchRegio;
           li.hidden = !show;
-          if (show) visible++;
+          if (show) {
+            shown++;
+            if (!li.hasAttribute('data-ingevuld')) visible++;
+          }
         });
         count.textContent = visible === 1 ? '1 openstaande vacature' : visible + ' openstaande vacatures';
-        empty.hidden = visible !== 0;
+        empty.hidden = shown !== 0;
       }
 
       input.addEventListener('input', filter);
